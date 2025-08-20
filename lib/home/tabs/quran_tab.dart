@@ -6,7 +6,7 @@ class QuranTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-     // backgroundColor: Color(0xff202020),
+
       body: Center(
         child: Stack(
           children: [
@@ -55,8 +55,7 @@ class QuranTab extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: 10,),
-                  SizedBox(
-                    height: 170,
+                  Expanded(
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
                       itemCount: 20,
@@ -108,9 +107,8 @@ class QuranTab extends StatelessWidget {
                       Text('Suras List',style: TextStyle(color:   Colors.white,fontWeight: FontWeight.bold,fontSize: 16),),
                     ],
                   ),
-                  SizedBox(height: 15, ),
-                  SizedBox(
-                    height: 277,
+
+                  Expanded(
                     child: ListView.builder(
                       itemCount: 20,
                       itemBuilder: (context, index) {
