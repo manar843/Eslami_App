@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
-class HomeScreen extends StatelessWidget {
-  static const String routeName = 'home';
+class QuranTab extends StatelessWidget {
+  static const String routeName = 'QuranTab';
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color(0xff202020),
+     // backgroundColor: Color(0xff202020),
       body: Center(
         child: Stack(
           children: [
             Image(
-              image: AssetImage('assets/images/quran_bg.png'),
+              image: AssetImage('assets/images/bg_quran.png'),
               fit: BoxFit.cover,
               width: double.infinity,
               height: double.infinity,
@@ -31,7 +31,7 @@ class HomeScreen extends StatelessWidget {
                       ),
                       hintText: 'Sura Name',
                       hintStyle: TextStyle(
-                        color: Colors.black,
+                        color: Colors.white,
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -51,7 +51,7 @@ class HomeScreen extends StatelessWidget {
                   SizedBox(height: 15, ),
                   Row(
                     children: [
-                      Text('Most Recently',style: TextStyle(color:   Color(0xffE2BE7F),fontWeight: FontWeight.bold,fontSize: 16),),
+                      Text('Most Recently',style: TextStyle(color:   Colors.white,fontWeight: FontWeight.bold,fontSize: 16),),
                     ],
                   ),
                   SizedBox(height: 10,),
