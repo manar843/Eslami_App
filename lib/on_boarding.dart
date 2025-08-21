@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'home/tabs/quran_tab.dart';
+import 'home/tabs/quran/quran_tab.dart';
 
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});

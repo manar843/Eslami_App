@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:islami_app/home/tabs/quran/sura_detalis_screen.dart';
 import 'package:islami_app/on_boarding.dart';
 import 'package:islami_app/splash_screen.dart';
 
 import 'home/home_screen.dart';
-import 'home/tabs/quran_tab.dart';
+import 'home/tabs/quran/quran_tab.dart';
 import 'my_theme_app.dart';
 
 void main() {
@@ -24,6 +25,7 @@ class MyApp extends StatelessWidget {
         OnboardingScreen.routeName:(context)=>OnboardingScreen(),
         HomeScreen.routeName:(context)=>HomeScreen(),
         QuranTab.routeName:(context)=>QuranTab(),
+        SuraDetailsScreen.routeName:(context)=>SuraDetailsScreen(),
 
       },
       theme: MyThemeData.darkTheme,
