@@ -4,6 +4,7 @@ import 'package:islami_app/on_boarding.dart';
 import 'package:islami_app/splash_screen.dart';
 
 import 'home/home_screen.dart';
+import 'home/tabs/hdyth/hdyth_details_screen.dart';
 import 'home/tabs/quran/quran_tab.dart';
 import 'my_theme_app.dart';
 
@@ -26,7 +27,7 @@ class MyApp extends StatelessWidget {
         HomeScreen.routeName:(context)=>HomeScreen(),
         QuranTab.routeName:(context)=>QuranTab(),
         SuraDetailsScreen.routeName:(context)=>SuraDetailsScreen(),
-
+        HdythDetailsScreen.routeName:(context)=>HdythDetailsScreen(),
       },
       theme: MyThemeData.darkTheme,
       themeMode: ThemeMode.dark ,

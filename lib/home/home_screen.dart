@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:islami_app/home/app_color.dart';
-import 'package:islami_app/home/tabs/hadth_tab.dart';
+import 'package:islami_app/home/tabs/hdyth/hadth_tab.dart';
 import 'package:islami_app/home/tabs/quran/quran_tab.dart';
 import 'package:islami_app/home/tabs/radio_tab.dart';
 import 'package:islami_app/home/tabs/sbha_tab.dart';
