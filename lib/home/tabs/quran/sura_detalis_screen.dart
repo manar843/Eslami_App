@@ -21,7 +21,8 @@ class _SuraDetailsScreenState extends State<SuraDetailsScreen> {
     if(verses.isEmpty){
     loadSuraFile(args.index);
     }
-    return Scaffold(backgroundColor: Color(0xff202020),
+    return
+      Scaffold(backgroundColor: Color(0xff202020),
         appBar: AppBar(
             backgroundColor: Color(0xff202020),
           iconTheme:IconThemeData(color: AppColor.primaryColor,)   ,
