@@ -3,8 +3,43 @@ import 'package:islami_app/home/model/sura_model.dart';
 import 'package:islami_app/home/tabs/quran/sura_detalis_screen.dart';
 import 'package:islami_app/home/tabs/quran/sura_widget.dart';
 
-class QuranTab extends StatelessWidget {
+import '../../app_color.dart';
+
+class QuranTab extends StatefulWidget {
   static const String routeName = 'QuranTab';
+
+  @override
+  State<QuranTab> createState() => _QuranTabState();
+}
+
+class _QuranTabState extends State<QuranTab> {
+  ///object mn TextEditingController to control in textFiled if what user wrote
+  final TextEditingController searchController = TextEditingController();
+
+  late List<SuraModel> allSuras;
+  late List<SuraModel> filteredSuras;
+
+  /// this method dy b implement before Widget build
+  @override
+  void initState() {
+    super.initState();
+
+    /// update list allSuras
+    allSuras = List.generate(
+      SuraModel.AyaNumber.length,
+      (index) => SuraModel.getSureModel(index),
+    );
+
+    /// before flutter n show  kol sores
+    filteredSuras = List.from(allSuras);
+  }
+
+  ///لما الـ Widget اللي شايل الـ controller يختفي من الشاشة، لازم نحرّر الموارد دي عشان ما يحصلش memory leak.
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +59,24 @@ class QuranTab extends StatelessWidget {
                 Image(image: AssetImage('assets/images/islamiLogo.png')),
                 SizedBox(height: 20),
                 TextField(
+                  style: TextStyle(color: Colors.white, fontSize: 22),
+                  controller: searchController,
+                  onChanged: (value) {
+                    ///where هاتلي ال حقق الشؤط بتاع البحث بس
+                    filteredSuras = allSuras.where((sura) {
+                      return sura.suraArName.contains(value) ||
+                          sura.suraEnName.toLowerCase().contains(
+                            value.toLowerCase(),
+                          );
+                    }).toList();
+                    setState(() {});
+                  },
                   decoration: InputDecoration(
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.all(Radius.circular(5.0)),
+                      borderSide: BorderSide(color:  Color(0xffE2BE7F)),
+                    ),
+
                     prefixIcon: ImageIcon(
                       AssetImage("assets/images/quranIcon 1.png"),
                       color: Color(0xffE2BE7F),
@@ -40,11 +92,13 @@ class QuranTab extends StatelessWidget {
                       borderRadius: BorderRadius.zero,
                       borderSide: const BorderSide(color: Color(0xffE2BE7F)),
                     ),
+
                     enabledBorder: OutlineInputBorder(
                       borderSide: const BorderSide(
                         color: Color(0xffE2BE7F),
                         width: 2.0,
                       ),
+
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
@@ -130,35 +184,45 @@ class QuranTab extends StatelessWidget {
                     ),
                   ],
                 ),
-
+                SizedBox(height: 11),
                 Expanded(
-                  child: ListView.builder(
-                    itemCount: SuraModel.AyaNumber.length,
-                    itemBuilder: (context, index) {
-                      return Column(
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              Navigator.of(
-                                context,
-                              ).pushNamed(SuraDetailsScreen.routeName,
-                                arguments: SuraModel.getSureModel(index)
-                              );
-                            },
-                            child: SuraWidget(
-                              sureModel: SuraModel.getSureModel(index),
+                  child: filteredSuras.isEmpty
+                      ? Center(
+                          child: Text(
+                            "لا يوجد نتائج\n No results found",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                          Divider(
-                            height: 14,
-                            endIndent: 15,
-                            indent: 15,
-                            thickness: 1.3,
-                          ),
-                        ],
-                      );
-                    },
-                  ),
+                        )
+                      : ListView.builder(
+                          padding: EdgeInsets.zero,
+                          itemCount: filteredSuras.length,
+                          itemBuilder: (context, index) {
+                            final sura = filteredSuras[index];
+                            return Column(
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    Navigator.of(context).pushNamed(
+                                      SuraDetailsScreen.routeName,
+                                      arguments: sura,
+                                    );
+                                  },
+                                  child: SuraWidget(sureModel: sura),
+                                ),
+                                Divider(
+                                  height: 14,
+                                  endIndent: 15,
+                                  indent: 15,
+                                  thickness: 1.3,
+                                ),
+                              ],
+                            );
+                          },
+                        ),
                 ),
               ],
             ),
