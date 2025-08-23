@@ -86,6 +86,8 @@ void ontap (){
  }
 ///////////////el tnyn dy b3d
 
+  ///////////////el tnyn dy b3d
+
  String changeZakar() {
    int step = counter % 132;
    if (step >= 0 && step <= 33) {
