@@ -1,8 +1,9 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:islami_app/home/app_color.dart';
+import 'package:islami_app/utils/app_color.dart';
 import 'package:islami_app/home/model/hdyth_model.dart';
+import 'package:islami_app/utils/app_styles.dart';
 
 import 'hdyth_details_screen.dart';
 
@@ -63,11 +64,7 @@ class _HadthTabState extends State<HadthTab> {
                                     ),
                                     Text(
                                       hdythList[itemIndex].content.join(''),
-                                      style: TextStyle(
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16,
-                                      ),
+                                      style: AppStyles.bold18Black
                                     ),
                                   ],
                                 ),

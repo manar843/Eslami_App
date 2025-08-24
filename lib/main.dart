@@ -7,7 +7,7 @@ import 'home/home_screen.dart';
 import 'home/tabs/hdyth/hdyth_details_screen.dart';
 import 'home/tabs/quran/quran_tab.dart';
 import 'home/tabs/sabha_tab/sbha_tab.dart';
-import 'my_theme_app.dart';
+import 'utils/my_theme_app.dart';
 
 void main() {
   runApp(const MyApp());

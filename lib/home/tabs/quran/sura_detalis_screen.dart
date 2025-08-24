@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:islami_app/home/app_color.dart';
+import 'package:islami_app/utils/app_color.dart';
 import 'package:islami_app/home/tabs/quran/sure_content_item.dart';
 
 import '../../model/sura_model.dart';

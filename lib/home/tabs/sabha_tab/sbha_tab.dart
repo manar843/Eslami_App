@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:islami_app/home/app_color.dart';
+import 'package:islami_app/utils/app_color.dart';
 
 class SbhaTab extends StatefulWidget {
  static const String routeName='sbha';

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:islami_app/utils/app_styles.dart';
 
-import '../../app_color.dart';
+import '../../../utils/app_color.dart';
 import '../../model/hdyth_model.dart';
 
 class HdythDetailsScreen extends StatelessWidget {
@@ -14,11 +15,7 @@ class HdythDetailsScreen extends StatelessWidget {
           backgroundColor: Color(0xff202020),
           iconTheme:IconThemeData(color: AppColor.primaryColor,)   ,
           centerTitle: true,
-          title: Text(args.title,style: TextStyle(
-              color: AppColor.primaryColor
-              ,fontWeight: FontWeight.bold,
-              fontSize: 20
-          ),),
+          title: Text(args.title,style:  AppStyles.bold22primary,),
 
         ),
         body:Stack(
@@ -35,11 +32,7 @@ class HdythDetailsScreen extends StatelessWidget {
                 child: Column(
                   children: [
                     Text(
-                      args.title,style: TextStyle(
-                        color: AppColor.primaryColor
-                        ,fontWeight: FontWeight.bold,
-                        fontSize: 22
-                    ),),
+                      args.title,style: AppStyles.bold22primary,),
                       Expanded(
                         child: ListView(
                           children: [
@@ -48,11 +41,8 @@ class HdythDetailsScreen extends StatelessWidget {
                               padding: EdgeInsets.all(22),
                               child: Text(
                                 textDirection: TextDirection.rtl ,
-                                args.content.join(''),style: TextStyle(
-                                  color: AppColor.primaryColor
-                                  ,fontWeight: FontWeight.bold,
-                                  fontSize: 24
-                              ),),
+                                args.content.join(''),
+                                style: AppStyles.bold24primary,),
                             ),
                           ],
 

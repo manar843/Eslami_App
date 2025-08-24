@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:islami_app/home/model/sura_model.dart';
 import 'package:islami_app/home/tabs/quran/sura_detalis_screen.dart';
 import 'package:islami_app/home/tabs/quran/sura_widget.dart';
+import 'package:islami_app/utils/app_styles.dart';
 
-import '../../app_color.dart';
+import '../../../utils/app_color.dart';
 
 class QuranTab extends StatefulWidget {
   static const String routeName = 'QuranTab';
@@ -83,11 +84,7 @@ class _QuranTabState extends State<QuranTab> {
                       size: 24,
                     ),
                     hintText: 'Sura Name',
-                    hintStyle: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    hintStyle: AppStyles.bold16White,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.zero,
                       borderSide: const BorderSide(color: Color(0xffE2BE7F)),
