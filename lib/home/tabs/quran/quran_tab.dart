@@ -44,6 +44,7 @@ class _QuranTabState extends State<QuranTab> {
 
   @override
   Widget build(BuildContext context) {
+    var screenSize=MediaQuery.of(context).size;
     return Scaffold(
       body: Stack(
         children: [
@@ -58,7 +59,7 @@ class _QuranTabState extends State<QuranTab> {
             child: Column(
               children: [
                 Image(image: AssetImage('assets/images/islamiLogo.png')),
-                SizedBox(height: 20),
+                SizedBox(height: screenSize.height*.001),
                 TextField(
                   style: TextStyle(color: Colors.white, fontSize: 22),
                   controller: searchController,
@@ -75,7 +76,7 @@ class _QuranTabState extends State<QuranTab> {
                   decoration: InputDecoration(
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.all(Radius.circular(5.0)),
-                      borderSide: BorderSide(color:  Color(0xffE2BE7F)),
+                      borderSide: BorderSide(color: Color(0xffE2BE7F)),
                     ),
 
                     prefixIcon: ImageIcon(
@@ -100,7 +101,7 @@ class _QuranTabState extends State<QuranTab> {
                     ),
                   ),
                 ),
-                SizedBox(height: 15),
+                SizedBox(height: screenSize.height*.02),
                 Row(
                   children: [
                     Text(
@@ -114,14 +115,16 @@ class _QuranTabState extends State<QuranTab> {
                   ],
                 ),
                 SizedBox(height: 10),
-                Expanded(
+                SizedBox(
+                  height: screenSize.height*.18,
+                  width:  screenSize.width*.99,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: 20,
                     itemBuilder: (context, index) {
                       return Container(
                         padding: EdgeInsets.all(16),
-                        margin: EdgeInsets.symmetric(horizontal: 5),
+                    margin: EdgeInsets.symmetric(horizontal: 3),
                         decoration: BoxDecoration(
                           color: Color(0xffE2BE7F),
                           borderRadius: BorderRadius.circular(30),
@@ -168,7 +171,7 @@ class _QuranTabState extends State<QuranTab> {
                     },
                   ),
                 ),
-                SizedBox(height: 10),
+                SizedBox(height: screenSize.height*.02),
                 Row(
                   children: [
                     Text(
@@ -181,7 +184,7 @@ class _QuranTabState extends State<QuranTab> {
                     ),
                   ],
                 ),
-                SizedBox(height: 11),
+                SizedBox(height: screenSize.height*.02),
                 Expanded(
                   child: filteredSuras.isEmpty
                       ? Center(

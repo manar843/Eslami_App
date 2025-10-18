@@ -17,6 +17,7 @@ class _HadthTabState extends State<HadthTab> {
 
   @override
   Widget build(BuildContext context) {
+    var screenSize=MediaQuery.of(context).size;
     if (hdythList.isEmpty) {
       loadHdythFile();
     }
@@ -64,7 +65,7 @@ class _HadthTabState extends State<HadthTab> {
                                     ),
                                     Text(
                                       hdythList[itemIndex].content.join(''),
-                                      style: AppStyles.bold18Black
+                                      style: AppStyles.bold18Black,
                                     ),
                                   ],
                                 ),
@@ -73,7 +74,7 @@ class _HadthTabState extends State<HadthTab> {
                     ),
             options: CarouselOptions(
               scrollDirection: Axis.horizontal,
-              height: 555,
+              height: screenSize.height*.6,
               viewportFraction: .75,
               aspectRatio: 16 / 9,
               initialPage: 0,

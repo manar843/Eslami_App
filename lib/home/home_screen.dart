@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:islami_app/utils/app_color.dart';
 import 'package:islami_app/home/tabs/hdyth/hadth_tab.dart';
 import 'package:islami_app/home/tabs/quran/quran_tab.dart';
-import 'package:islami_app/home/tabs/radio_tab.dart';
+import 'package:islami_app/home/tabs/radio/radio_tab.dart';
 import 'package:islami_app/home/tabs/sabha_tab/sbha_tab.dart';
-import 'package:islami_app/home/tabs/time_tab.dart';
+import 'package:islami_app/home/tabs/time/time_tab.dart';
 
 class HomeScreen extends StatefulWidget {
   static const String routeName = 'home';

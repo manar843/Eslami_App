@@ -9,6 +9,7 @@ class HdythDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var screenSize=MediaQuery.of(context).size;
     var args = ModalRoute.of(context)?.settings.arguments as HdythModel;
     return   Scaffold(backgroundColor: Color(0xff202020),
         appBar: AppBar(
@@ -37,7 +38,7 @@ class HdythDetailsScreen extends StatelessWidget {
                         child: ListView(
                           children: [
                             Container(
-                              margin: EdgeInsets.symmetric(vertical: 14 ),
+                              margin: EdgeInsets.symmetric(vertical: screenSize.height*.02 ),
                               padding: EdgeInsets.all(22),
                               child: Text(
                                 textDirection: TextDirection.rtl ,

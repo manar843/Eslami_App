@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'home/home_screen.dart';
 import 'home/tabs/quran/quran_tab.dart';
 
 class OnboardingScreen extends StatefulWidget {
@@ -217,7 +218,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     if (currentPage == 4) {
                       Navigator.pushReplacement(
                         context,
-                        MaterialPageRoute(builder: (_) => QuranTab()),
+                        MaterialPageRoute(builder: (_) => HomeScreen()),
                       );
                     }
                     else {
