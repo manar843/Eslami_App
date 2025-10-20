@@ -1,25 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:islami_app/API/api_manager.dart';
 import 'package:islami_app/home/tabs/radio/radio_item.dart';
+import 'package:islami_app/model/RadioResponse.dart';
+import 'package:islami_app/model/RecitersResponse.dart';
+import 'package:islami_app/provider/radio_provider.dart';
+import 'package:provider/provider.dart';
+
 import '../../../utils/app_color.dart';
 import '../../../utils/app_styles.dart';
 
-class RadioTab extends StatefulWidget {
+class RadioTab extends StatelessWidget {
   const RadioTab({super.key});
-
-  @override
-  _RadioTabState createState() => _RadioTabState();
-}
-
-class _RadioTabState extends State<RadioTab> {
-
-  int? playingRadioIndex;
-  int? playingReciterIndex;
-
-  List<int> favRadioIndexes = [];
-  List<int> favReciterIndexes = [];
-
-  List<int> radioVolumeIndexes = [];
-  List<int> reciterVolumeIndexes = [];
 
   @override
   Widget build(BuildContext context) {
@@ -46,75 +37,115 @@ class _RadioTabState extends State<RadioTab> {
           Expanded(
             child: TabBarView(
               children: [
-                ListView.separated(
-                  padding: const EdgeInsets.all(11),
-                  itemCount: 10,
-                  separatorBuilder: (context, index) =>
-                  const SizedBox(height: 22),
-                  itemBuilder: (context, index) {
-                    return RadioItem(
-                      title: 'Radio Station ${index+1}',
-                      index: index,
-                      favList: favRadioIndexes,
-                      volumeIndexes: radioVolumeIndexes,
-                      playingIndex: playingRadioIndex,
-                      onFavPressed: () {
-                        setState(() {
-                          favRadioIndexes.contains(index)
-                              ? favRadioIndexes.remove(index)
-                              : favRadioIndexes.add(index);
-                        });
-                      },
-                      onPlayPressed: () {
-                        setState(() {
-                          playingRadioIndex =
-                          playingRadioIndex == index ? null : index;
-                        });
-                      },
-                      onVolumePressed: () {
-                        setState(() {
-                          radioVolumeIndexes.contains(index)
-                              ? radioVolumeIndexes.remove(index)
-                              : radioVolumeIndexes.add(index);
-                        });
-                      },
+              ///radio
+                FutureBuilder<RadioResponse>(
+                  future: ApiManger.getRadio(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(
+                        child: CircularProgressIndicator(color:AppColor.primaryColor),
+                      );
+                    } else if (snapshot.hasError) {
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('Error loading radios',style:AppStyles.bold22primary),
+                            ElevatedButton(
+                              onPressed: () {
+                                // refresh
+                                (context as Element).reassemble();
+                              },
+                              child:   Text('Try Again'),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                ///todo:server
+                    final radios = snapshot.data?.radios ?? [];
+
+                    if (radios.isEmpty) {
+                      return const Center(child: Text('No radios found.'));
+                    }
+                   //is ok
+                    return ChangeNotifierProvider(
+                      create: (_) => RadioProvider(),
+                      child: Consumer<RadioProvider>(
+                        builder: (context, provider, _) {
+                          return ListView.separated(
+                            padding:   EdgeInsets.symmetric(vertical: 5,horizontal: 3),
+                            itemCount: radios.length,
+                            separatorBuilder: (context, index) =>
+                              SizedBox(height: 12),
+                            itemBuilder: (context, index) {
+                              final radio = radios[index];
+                              return RadioItem(
+                                title: radio.name ?? 'Unknown Radio',
+                                url: radio.url ?? '',
+                                index: index,
+                              );
+                            },
+                          );
+                        },
+                      ),
                     );
                   },
                 ),
 
+                ///reciters
+                FutureBuilder<RecitersResponse>(
+                  future: ApiManger.getReciter(),
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(
+                        child: CircularProgressIndicator(color:AppColor.primaryColor),
+                      );
+                    }
+                    else if (snapshot.hasError) {
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('Error loading radios',style:AppStyles.bold22primary),
+                            ElevatedButton(
+                              onPressed: () {
+                                // refresh
+                                ApiManger.getReciter();
+                              },
+                              child:   Text('Try Again'),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+                    ///todo:server
+                    final reciters = snapshot.data?.reciters ?? [];
 
-                ListView.separated(
-                  padding: const EdgeInsets.all(11),
-                  itemCount: 10,
-                  separatorBuilder: (context, index) =>
-                  const SizedBox(height: 22),
-                  itemBuilder: (context, index) {
-                    return RadioItem(
-                      title: 'Reciter ${index+1}',
-                      index: index,
-                      favList: favReciterIndexes,
-                      volumeIndexes: reciterVolumeIndexes,
-                      playingIndex: playingReciterIndex,
-                      onFavPressed: () {
-                        setState(() {
-                          favReciterIndexes.contains(index)
-                              ? favReciterIndexes.remove(index)
-                              : favReciterIndexes.add(index);
-                        });
-                      },
-                      onPlayPressed: () {
-                        setState(() {
-                          playingReciterIndex =
-                          playingReciterIndex == index ? null : index;
-                        });
-                      },
-                      onVolumePressed: () {
-                        setState(() {
-                          reciterVolumeIndexes.contains(index)
-                              ? reciterVolumeIndexes.remove(index)
-                              : reciterVolumeIndexes.add(index);
-                        });
-                      },
+                    if (reciters.isEmpty) {
+                      return const Center(child: Text('No radios found.'));
+                    }
+                    //is ok
+                    return ChangeNotifierProvider(
+                      create: (_) => RadioProvider(),
+                      child: Consumer<RadioProvider>(
+                        builder: (context, provider, _) {
+                          return ListView.separated(
+                            padding:   EdgeInsets.symmetric(vertical: 5,horizontal: 3),
+                            itemCount: reciters.length,
+                            separatorBuilder: (context, index) =>
+                                SizedBox(height: 12),
+                            itemBuilder: (context, index) {
+                              final reciter  = reciters[index] ;
+                              return RadioItem(
+                                title: reciter.name ?? 'Unknown reciter',
+                                url: '${reciter.moshaf![0].server}001.mp3',
+                                index: index,
+                              );
+                            },
+                          );
+                        },
+                      ),
                     );
                   },
                 ),
@@ -126,4 +157,3 @@ class _RadioTabState extends State<RadioTab> {
     );
   }
 }
-

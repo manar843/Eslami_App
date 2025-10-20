@@ -26,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
     QuranTab(),
     HadthTab(),
     SbhaTab(),
-    RadioTab(),
+    RadioTab( ),
     TimeTab()
   ];
 

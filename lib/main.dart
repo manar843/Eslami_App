@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:islami_app/home/tabs/quran/sura_detalis_screen.dart';
 import 'package:islami_app/on_boarding.dart';
+import 'package:islami_app/provider/radio_provider.dart';
 import 'package:islami_app/splash_screen.dart';
+import 'package:provider/provider.dart';
 
 import 'home/home_screen.dart';
 import 'home/tabs/hdyth/hdyth_details_screen.dart';
@@ -10,7 +12,9 @@ import 'home/tabs/sabha_tab/sbha_tab.dart';
 import 'utils/my_theme_app.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(  ChangeNotifierProvider(
+    create: (context)=>RadioProvider(),
+      child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
