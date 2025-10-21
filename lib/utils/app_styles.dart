@@ -28,5 +28,10 @@ class AppStyles  {
     fontWeight: FontWeight.bold,
     color: Colors.black,
   );
+  static TextStyle bold23Black = GoogleFonts.actor(
+    fontSize: 23,
+    fontWeight: FontWeight.bold,
+    color: Colors.black,
+  );
 
 }

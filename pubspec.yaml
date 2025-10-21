@@ -70,6 +70,7 @@ flutter:
     - assets/images/
     - assets/files/Suras/
     - assets/files/Hadeeth/
+    - assets/files/azkar/
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 

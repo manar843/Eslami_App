@@ -2,11 +2,13 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:islami_app/model/AzkarModel.dart';
 import 'package:islami_app/utils/app_color.dart';
 
 import '../../../API/api_manager.dart';
 import '../../../model/TimeResponse.dart';
 import '../../../utils/app_styles.dart';
+import 'azkar_detail_screen.dart';
 
 class TimeTab extends StatefulWidget {
   const TimeTab({super.key});
@@ -128,7 +130,6 @@ class _TimeTabState extends State<TimeTab> {
                                   time.keys.elementAt(index),
                                   style: AppStyles.bold22White,
                                 ),
-
                                 SizedBox(height: 6),
                                 AutoSizeText(
                                   formatTimeTo12(
@@ -157,14 +158,69 @@ class _TimeTabState extends State<TimeTab> {
                         autoPlayCurve: Curves.easeInOut,
                       ),
                     ),
+                 //   SizedBox(height: size.height * .005),
 
-                    SizedBox(height: size.height * .005),
-                    //   Text('Next Pray - 02:32')
                   ],
                 ),
               );
             },
           ),
+          Expanded(
+            child: FutureBuilder<List<String>>(
+              future: AzkarModel.loadAzkarTypes(),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                var types = snapshot.data!;
+                return GridView.builder(
+                  padding: const EdgeInsets.all(16),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    childAspectRatio: 1.2,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 12,
+                  ),
+                  itemCount: types.length,
+                  itemBuilder: (context, index) {
+                    return GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                AzkarDetailScreen( azkarType: types[index],),
+                          ),
+                        );
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [Colors.black, AppColor.primaryColor],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Center(
+                          child: Text(
+                            types[index],
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 25,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+
         ],
       ),
     );
