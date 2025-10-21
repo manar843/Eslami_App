@@ -8,6 +8,11 @@ class AppStyles  {
     fontWeight: FontWeight.bold,
     color: Colors.white,
   );
+  static TextStyle bold22White = GoogleFonts.actor(
+    fontSize: 22,
+    fontWeight: FontWeight.bold,
+    color: Colors.white,
+  );
   static TextStyle bold24primary = GoogleFonts.actor(
     fontSize: 24,
     fontWeight: FontWeight.bold,

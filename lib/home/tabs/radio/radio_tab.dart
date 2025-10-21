@@ -9,9 +9,14 @@ import 'package:provider/provider.dart';
 import '../../../utils/app_color.dart';
 import '../../../utils/app_styles.dart';
 
-class RadioTab extends StatelessWidget {
+class RadioTab extends StatefulWidget {
   const RadioTab({super.key});
 
+  @override
+  State<RadioTab> createState() => _RadioTabState();
+}
+
+class _RadioTabState extends State<RadioTab> {
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -54,7 +59,10 @@ class RadioTab extends StatelessWidget {
                             ElevatedButton(
                               onPressed: () {
                                 // refresh
-                                (context as Element).reassemble();
+                                ApiManger.getRadio();
+                                setState(() {
+
+                                });
                               },
                               child:   Text('Try Again'),
                             ),
@@ -112,6 +120,9 @@ class RadioTab extends StatelessWidget {
                               onPressed: () {
                                 // refresh
                                 ApiManger.getReciter();
+                                setState(() {
+
+                                });
                               },
                               child:   Text('Try Again'),
                             ),
